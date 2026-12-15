@@ -1,24 +1,21 @@
 import type { Metadata } from "next";
+import QueryProvider from "./query-provider";
 import "./globals.css";
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
-import { getLocale } from "@/lib/kino/get-locale";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
-  title: "",
+  title: "Корбарон · Феҳрист",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const locale = await getLocale();
   return (
-    <html lang={locale} className={cn("font-sans", geist.variable)}>
-      <body className="min-h-screen bg-[#080f1d]">{children}</body>
+    <html lang="tg">
+      <body className="min-h-screen bg-[#f7f8fc] text-slate-900 antialiased">
+        <QueryProvider>{children}</QueryProvider>
+      </body>
     </html>
   );
 }
